@@ -6,7 +6,7 @@ Builds the 279-term search vocabulary that stage 02 uses to query OpenAlex
 ## Why this stage exists
 
 A naive query for the phrase *artificial intelligence* retrieves only about
-1,077,000 OpenAlex publications for 2020–2025 — far below what the scale of the
+1,077,000 OpenAlex publications for 2020–2024 — far below what the scale of the
 field implies. The reason is that most AI papers never self-label: they address
 a specific method or application (*graph convolutional network*, *vision
 transformer*, *federated learning*) and assume the reader supplies the umbrella

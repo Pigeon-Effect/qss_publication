@@ -1,8 +1,8 @@
 """Access to the labelled OpenAlex corpus.
 
 The corpus is a SQLite database with one table, ``works_labeled``, holding the
-publication metadata and the three cluster labels assigned by the topic-modeling
-pipeline. See ``data/README.md`` for the schema and for how to obtain the file.
+publication metadata and the three cluster labels assigned by the
+document-clustering pipeline. See ``data/README.md`` for the schema and for how to obtain the file.
 """
 
 from __future__ import annotations

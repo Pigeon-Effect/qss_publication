@@ -1,9 +1,9 @@
-# 04 — Subdiscipline clustering (semi-supervised hierarchical topic model)
+# 04 — Subdiscipline clustering (hierarchical, semi-supervised document clustering)
 
 Builds the taxonomy of **5 domains, 31 fields and 106 research fronts** that the
 rest of the study is organised around (manuscript §4.1, *Hierarchical,
 semi-supervised document clustering*). Corresponds to Appendix Figure A3,
-[`clustering_pipeline_llm_validation.pdf`](../../paper/figures/clustering_pipeline_llm_validation.pdf),
+[`clustering_pipeline_llm_validation_002.pdf`](../../paper/figures/clustering_pipeline_llm_validation_002.pdf),
 and to Table 2, which follows one path through the hierarchy.
 
 ## The problem this stage solves
@@ -104,7 +104,7 @@ the next level. Codes are positional, so an identifier *is* a path.
 
 | Level | Digits | Count | Example |
 |---|---|---|---|
-| h1 macro — domain | 1 | 5 | `1` Health Science |
+| h1 macro — domain | 1 | 5 | `1` Health Sciences |
 | h2 meso — field | 2 | 31 | `10` Medical Imaging & Radiology |
 | h3 micro — research front | 3 | 106 | `102` Cancer Detection & Screening |
 

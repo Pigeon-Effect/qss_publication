@@ -46,7 +46,7 @@ baseline of 1 in 5.
 
 The monotonic rise is the substantive finding. Intrusion detection depends on
 the ratio of within-cluster spread to between-cluster separation, and a broad
-domain is heterogeneous by construction — a panel drawn from *Natural Science*
+domain is heterogeneous by construction — a panel drawn from *Natural Sciences*
 may pair structural health monitoring with ionospheric prediction and rural
 land-use change, and an intruder hides easily among them. A narrow research
 front has a tight vocabulary, and an outsider stands out. Every level clears

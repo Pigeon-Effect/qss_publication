@@ -42,9 +42,9 @@ INTERIM_DIR = Path(os.environ.get("QSS_INTERIM_DIR", PROJECT_ROOT / "data" / "in
 # Macro-domain colours, as used throughout the manuscript.
 MACRO_COLORS = {
     0: "#7b2cbf",  # Computer Science
-    1: "#3a86ff",  # Health Science
-    2: "#2dd4bf",  # Social Science
-    3: "#ffd500",  # Natural Science
+    1: "#3a86ff",  # Health Sciences
+    2: "#2dd4bf",  # Social Sciences
+    3: "#ffd500",  # Natural Sciences
     4: "#fb5607",  # Engineering
 }
 

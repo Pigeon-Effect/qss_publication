@@ -49,7 +49,7 @@ data/interim/
 
 One table, `works_labeled`, holding OpenAlex publication metadata for the AI
 corpus described in the manuscript, plus the three cluster labels assigned by
-the topic-modeling pipeline.
+the document-clustering pipeline.
 
 Verified against the database itself:
 
@@ -118,10 +118,11 @@ mv merged_works_labeled_published.db data/merged_works_labeled.db
 The deposited file is named `merged_works_labeled_published.db` to distinguish
 it from the full working database. Rename it as above, or keep its own name and
 pass `--db` to every command. Table and column names are unchanged either way.
-`data/published_dataset/` holds the deposit's README and its SHA-256 checksums.
+`data/published_dataset/` holds the deposit's README, `taxonomy.csv` and the
+SHA-256 checksums.
 
 Rebuilding it from OpenAlex instead is possible — the retrieval and
-topic-modeling pipeline is [`code/`](../code/README.md) stages 01–04, each
+document-clustering pipeline is [`code/`](../code/README.md) stages 01–04, each
 stage's inputs and outputs documented in its own README — but it will not
 reproduce the same cluster identifiers. Clustering depends on random seeds, and
 the expert consolidation rests on one labeler's judgement. A rebuild yields a

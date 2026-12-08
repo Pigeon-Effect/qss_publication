@@ -29,7 +29,8 @@ is what stage 03 then has to filter for.
 
 OpenAlex has its own thematic taxonomy, but cross-database studies report it as
 insufficiently granular and unstable across releases for application-oriented
-work — hence the study builds its own topic model in stage 04.
+work — hence the study builds its own taxonomy by document clustering in
+stage 04.
 
 ## How the corpus was retrieved
 

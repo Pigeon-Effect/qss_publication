@@ -11,7 +11,7 @@ requires-python = ">=3.10"
 license = { text = "MIT" }
 keywords = [
     "scientometrics",
-    "topic modeling",
+    "document clustering",
     "validation",
     "intrusion detection",
     "large language models",

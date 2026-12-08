@@ -1,22 +1,26 @@
 # Published corpus: `merged_works_labeled_published.db`
 
 **Zenodo data record: [10.5281/zenodo.22791584](https://doi.org/10.5281/zenodo.22791584)**
-(that DOI always resolves to the latest version). The database itself is not
-carried in git; this README, `taxonomy.csv` and `SHA256SUMS.txt` are, and the
-latter two are byte-identical to the files in the Zenodo record.
+(that DOI always resolves to the latest version). The data record holds the
+database. Its two companions, `taxonomy.csv` and `SHA256SUMS.txt`, are part of
+the research compendium and sit in this folder. The database itself is not
+carried in git.
 
 The labelled corpus behind the manuscript: 1,986,659 AI-related publications
 from 2020–2024, each with its citation count, its country composition and its
 position in the three-level cluster taxonomy. It is the subset of the full
 working database that the analyses need, and nothing more.
 
-| File | Size | Contents |
-|---|---|---|
-| `merged_works_labeled_published.db.gz` | 1.2 GB | gzip-compressed SQLite database |
-| `taxonomy.csv` | 9 KB | the names of all 106 research fronts, their fields and domains, with the number of works in each |
-| `SHA256SUMS.txt` | | SHA-256 checksums for the compressed and uncompressed database and for `taxonomy.csv` |
+| File | Size | Location | Contents |
+|---|---|---|---|
+| `merged_works_labeled_published.db.gz` | 1.2 GB | Zenodo data record | gzip-compressed SQLite database |
+| `taxonomy.csv` | 9 KB | this folder (research compendium) | the names of all 106 research fronts, their fields and domains, with the number of works in each |
+| `SHA256SUMS.txt` | | this folder (research compendium) | SHA-256 checksums for the compressed and uncompressed database and for `taxonomy.csv` |
 
 ## Usage
+
+Download the database from the data record and place `taxonomy.csv` and
+`SHA256SUMS.txt` from this folder next to it.
 
 ```bash
 gunzip -k merged_works_labeled_published.db.gz   # → 4.3 GB SQLite file, keeps the .gz
@@ -67,9 +71,9 @@ GROUP BY t.code;
 | `h1_cluster` | Domain | Works |
 |---|---|---:|
 | 0 | Computer Science | 441,661 |
-| 1 | Health Science | 454,264 |
-| 2 | Social Science | 373,534 |
-| 3 | Natural Science | 340,221 |
+| 1 | Health Sciences | 454,264 |
+| 2 | Social Sciences | 373,534 |
+| 3 | Natural Sciences | 340,221 |
 | 4 | Engineering | 376,979 |
 
 The cluster labels and `country_of_origin` are the authors' contribution and

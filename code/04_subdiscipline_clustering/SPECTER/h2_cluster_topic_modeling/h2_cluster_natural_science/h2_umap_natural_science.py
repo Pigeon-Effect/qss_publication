@@ -9,7 +9,7 @@ it re-applies the same `remap` dictionary used by the labelling script and
 draws the result as a static UMAP, so the expert can see whether the merged
 groups actually occupy coherent regions of the embedding space.
 
-Meso codes (manuscript Figure 1, macro-domain 3 - Natural Science):
+Meso codes (manuscript Figure 1, macro-domain 3 - Natural Sciences):
 
     0 : Climate & Hydrology
     1 : Material Science

@@ -97,11 +97,12 @@ The labelled corpus is deposited on Zenodo as a **separate data record**,
 [10.5281/zenodo.22791584](https://doi.org/10.5281/zenodo.22791584) (CC BY 4.0):
 1,986,659 publications with their OpenAlex IDs, citation counts, country shares
 and cluster labels, as a gzip-compressed SQLite database (1.2 GB; 4.3 GB
-uncompressed), together with `taxonomy.csv`, which names every cluster, and
-SHA-256 checksums. The two records are kept apart so that each carries its own
+uncompressed). The two records are kept apart so that each carries its own
 DOI and licence and the corpus is not re-archived with every code release.
-[`data/published_dataset/README.md`](data/published_dataset/README.md) documents
-the schema; `taxonomy.csv` and `SHA256SUMS.txt` are also in that folder.
+[`data/published_dataset/`](data/published_dataset/README.md) belongs to this
+compendium and holds the corpus's companions: `taxonomy.csv`, which names every
+cluster, `SHA256SUMS.txt` with the checksums of the deposit, and a README that
+documents the schema.
 
 ### The pipeline, stage by stage
 

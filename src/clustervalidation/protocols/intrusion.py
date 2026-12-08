@@ -1,8 +1,8 @@
 """Document-intrusion detection.
 
 Adapted from the "reading tea leaves" paradigm of Chang et al. (2009), which
-validates topic models by testing whether a human (here, a language model) can
-spot an item that does not belong. A panel holds ``panel_size - 1`` genuine
+checks whether automatically derived groups make sense by testing whether a
+human (here, a language model) can spot an item that does not belong. A panel holds ``panel_size - 1`` genuine
 members of a target cluster plus one intruder drawn from a different cluster at
 the same hierarchy level. Detection accuracy - the share of trials in which the
 intruder is correctly located - is the coherence signal: a cluster that is

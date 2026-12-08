@@ -10,7 +10,7 @@ TF-IDF terms. Every document is assigned to its nearest reference abstract by
 cosine similarity and inherits that reference's meso code, so the step is a
 deterministic lookup.
 
-Meso codes (manuscript Figure 1, macro-domain 1 - Health Science):
+Meso codes (manuscript Figure 1, macro-domain 1 - Health Sciences):
 
     0 : Medical Imaging & Radiology
     1 : Neuroscience & Mental Health

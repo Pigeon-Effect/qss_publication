@@ -3,10 +3,13 @@
 \usepackage[a4paper,top=2cm,bottom=2cm,left=2cm,right=2cm]{geometry}
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{threeparttable}
 \usepackage{parskip}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
 \definecolor{darkergray}{gray}{0.25}
+% Tables are cited in the manuscript as Tables S1--S4.
+\renewcommand{\thetable}{S\arabic{table}}
 
 \title{Supplementary Information\\
 {\large Mapping the AI Research of China, the US and the EU:}\\
@@ -66,36 +69,53 @@ nothing else: no cluster label, no TF-IDF terms, no indication of which
 document is which. The judge names the intruder. The random-guess baseline is
 20\,\%.
 
-Table~\ref{tab:s4} gives the three reported runs. \textit{Recovered} counts
-responses whose verdict was read out of the reasoning trace because the model
-never wrote the requested final line; \textit{forced choice} counts responses
-that hit the token ceiling mid-reasoning and were resolved by presenting the
-truncated trace to a second, non-reasoning model for extraction only. Neither
-step guesses: no trial was scored by fallback to a random answer, and no
-response went unparsed.
+Table~\ref{tab:s4} gives the three reported runs. Some responses stopped at the
+token limit before the model had written its verdict (between 45 and 127 per
+level). Where the truncated output already stated a verdict, it was taken from
+there; for the rest (between 37 and 103 per level), a second, non-reasoning
+model read the truncated reasoning and extracted the answer the judge had been
+converging on, without seeing the documents itself. No trial was resolved by
+guessing, and every trial was scored.
 
 \begin{table}[h]
 \centering
-\begin{tabular}{@{}l l r r r r r@{}}
-\toprule
-\textbf{Level} & \textbf{Granularity} & \textbf{Trials} & \textbf{Correct} & \textbf{Accuracy} & \textbf{Recovered} & \textbf{Forced choice} \\
-\midrule
-h1 & 5 domains           & 1{,}000 & 405 & 40.5\,\% & 22 & 103 \\
-h2 & 31 fields           & 1{,}000 & 647 & 64.7\,\% & 11 & 70 \\
-h3 & 106 research fronts & 1{,}000 & 778 & 77.8\,\% & 7  & 37 \\
-\bottomrule
-\end{tabular}
-\caption{Document-intrusion detection, 1{,}000 trials per hierarchy level.
-Model \texttt{deepseek-v4-flash} with reasoning enabled, \texttt{decisive}
-prompt variant, 200-word truncation, five-document panels, seed 20250628.
-Random-guess baseline 20\,\%.}
+\begin{threeparttable}
+\caption{Document-intrusion validation: results by level}
 \label{tab:s4}
+\begin{tabular*}{0.6\textwidth}{@{\extracolsep{\fill}}l r r r@{}}
+\toprule
+& Domains & Fields & Fronts \\
+\midrule
+Clusters                                  & 5       & 31      & 106 \\
+Trials                                    & 1{,}000 & 1{,}000 & 1{,}000 \\
+Correct                                   & 405     & 647     & 778 \\
+Accuracy (\%)                             & 40.5    & 64.7    & 77.8 \\
+\addlinespace
+Cut off at token limit                    & 127     & 81      & 45 \\
+\quad stated in reasoning\tnote{a}        & 22      & 11      & 7 \\
+\quad inferred from reasoning\tnote{b}    & 103     & 70      & 37 \\
+\quad read from partial output\tnote{c}   & 2       & 0       & 1 \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Note.} Judge: DeepSeek V4 Flash (\texttt{deepseek-v4-flash}) with
+reasoning, token limit 8,000; \texttt{decisive} prompt variant, 200-word
+truncation, five-document panels, seed 20250628. Random-guess baseline 20\,\%.
+Source: run manifests in \texttt{results/intrusion/}.
+\item[a] An explicit verdict was read from the truncated reasoning.
+\item[b] A second, non-reasoning model (DeepSeek Chat) read the truncated
+reasoning and inferred the answer without seeing the documents.
+\item[c] A verdict was parsed from the truncated output itself, without a
+second model.
+\end{tablenotes}
+\end{threeparttable}
 \end{table}
 
 Accuracy rises monotonically as the taxonomy becomes finer, which is what the
 protocol predicts: intrusion detection depends on the ratio of within-cluster
 spread to between-cluster separation, and a macro-domain is heterogeneous by
-construction. A panel drawn from \texttt{Natural Science} may pair structural
+construction. A panel drawn from \texttt{Natural Sciences} may pair structural
 health monitoring with ionospheric prediction and rural land-use change; an
 intruder is far less conspicuous there than among the narrow, lexically
 distinctive research fronts at h3.

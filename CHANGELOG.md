@@ -4,20 +4,32 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [3.0.0] — 2026-10-26
+## [3.0.0] — 2026-12-08
 
-Version 3.0.0 accompanies the revised manuscript; all reported figures follow
-it.
+Version 3.0.0 accompanies the manuscript as submitted; all reported figures
+follow it.
 
 ### Changed
-- **The manuscript is the revised version.** `paper/main.tex` and
-  `paper/bibliography.bib` are the reworked manuscript, compiled as
-  `paper/main.pdf`; its title gives the corpus years as 2020–2024.
-  `paper/figures/` holds exactly the five figures it uses.
+- **The manuscript is the submitted version.** `paper/main.tex` and
+  `paper/bibliography.bib` are the manuscript as submitted, and
+  `paper/main.pdf` is its compiled form; its title gives the corpus years as
+  2020–2024. `paper/figures/` holds exactly the five figures it uses.
 - **The compendium's title and metadata follow the manuscript.** `README.md`
   and `CITATION.cff` are rewritten for this version; `.zenodo.json`, the
   citation metadata and the dataset reference give the corpus years as
   2020–2024 and the authors in the order Pfundstein, Efer, Burghardt.
+- **The method is named as in the manuscript.** Documentation, docstrings and
+  metadata keywords describe stage 04 as hierarchical, semi-supervised
+  document clustering.
+- **Domain names follow the manuscript.** The three application domains are
+  Health Sciences, Social Sciences and Natural Sciences in both copies of
+  `taxonomy.csv`, the stage 05 tables in `data/interim/`, the Supplementary
+  Information and its CSVs, and the Figure 1 layout. `SHA256SUMS.txt` carries
+  the checksum of the current `taxonomy.csv`.
+- **The Supplementary Information follows the manuscript.** Its tables are
+  numbered S1–S4, as the manuscript cites them, and Table S4 reports the
+  intrusion runs in the layout of the manuscript's Table 3, including how
+  responses cut off at the token limit were resolved.
 - **Stage 04 states what is reproducible and what is not.** Its README states
   that applying a consolidation decision is mechanical, but the decisions
   themselves rest on one labeler's judgement and are not reproducible, and
@@ -28,11 +40,11 @@ it.
   still depends only on `openai` and `python-dotenv`.
 - `code/06_visualization/README.md` now covers both manuscript figures.
 - `data/README.md`: schema table reduced to the ten deposited columns, with the
-  dropped columns and how to fetch them from OpenAlex documented; corpus year
-  range corrected from 2020–2025 to 2020–2024, which is what the database
-  holds; file size corrected; unzip-and-place instructions added.
-- `.zenodo.json`: the data record linked as `isSupplementedBy`, and the
-  description's "20 GB labelled corpus" replaced with the deposited sizes.
+  dropped columns and how to fetch them from OpenAlex documented; the corpus
+  years (2020–2024) and file sizes given as deposited; unzip-and-place
+  instructions added.
+- `.zenodo.json`: the data record linked as `isSupplementedBy`, and the corpus
+  described with its deposited sizes.
 - `CITATION.cff`: the dataset added as a `type: data` reference with its DOI.
 - `README.md`: the corpus paragraph now names the data DOI and says why the
   compendium and the corpus are deposited as two records.
@@ -57,10 +69,10 @@ it.
 - **`data/published_dataset/taxonomy.csv`** names all 106 research fronts with
   their fields and domains, one row per front, with `h1_cluster`, `h2_cluster`
   and `h3_cluster` as separate integers so it joins to the corpus directly, and
-  the number of works in each. It is part of the Zenodo data record, and
-  `SHA256SUMS.txt` now covers it too. Both files are pinned to LF line endings
-  in `.gitattributes`: the earlier `SHA256SUMS.txt` had CRLF endings, with
-  which `sha256sum -c` fails on Linux and macOS.
+  the number of works in each. Together with `SHA256SUMS.txt`, which covers the
+  database and `taxonomy.csv`, it is distributed with this compendium as the
+  companion of the Zenodo data record. Both files are pinned to LF line endings
+  in `.gitattributes`, so that `sha256sum -c` works on every platform.
 - **The search vocabulary is deposited.**
   `code/01_keyword_construction/search_terms.txt` holds the 279 curated terms,
   one per line, in the order of the published term-count chart. Stage 02 reads
@@ -90,12 +102,11 @@ it.
   Zenodo data record, [10.5281/zenodo.22791584](https://doi.org/10.5281/zenodo.22791584):
   1,986,659 works with their identifiers, citation counts, fractional country
   shares, abstracts and three-level cluster labels, as a gzip-compressed SQLite
-  database of 1.2 GB (4.3 GB uncompressed). Every statement in the repository
-  that the corpus "is deposited on Zenodo" was a forward reference until now.
-  The twenty further columns retrieved from OpenAlex are not part of the
-  deposit: no analysis here reads them, and most change as OpenAlex updates its
-  records, so a snapshot would go stale. `data/published_dataset/` carries the
-  deposit's README and its SHA-256 checksums; the database itself is not in git.
+  database of 1.2 GB (4.3 GB uncompressed). The twenty further columns
+  retrieved from OpenAlex are not part of the deposit: no analysis here reads
+  them, and most change as OpenAlex updates its records, so a snapshot would go
+  stale. `data/published_dataset/` carries the deposit's README, `taxonomy.csv`
+  and the SHA-256 checksums; the database itself is not in git.
 - `results/prompt_experiments/`: a paired comparison of the `subset` prompt
   framing against the `decisive` one the article used — 300 trials, same seed,
   same panels, same 8,000-token ceiling, 100 % panel alignment. `subset` scores
@@ -117,8 +128,8 @@ it.
   `h2_umap_engineering.py` is the file it copied.
 - The previous manuscript (`paper/main.tex`, `main.pdf`, `bibliography.bib`),
   `paper/archive/` (the first manuscript version and the master's thesis the
-  study grew out of) and the figures in `paper/figures/` that the revised
-  manuscript does not use.
+  study grew out of) and the figures in `paper/figures/` that the manuscript
+  does not use.
 
 ## [2.0.0] — 2026-09-01
 
@@ -130,10 +141,10 @@ figures match the deposited record exactly.
 
 ### Added
 - Stages 01–06 of the pipeline in `code/`: keyword construction, OpenAlex
-  retrieval, quality control, the semi-supervised hierarchical topic model
-  (h1/h2/h3, plus the `finding_optimal_k` evidence and the parent-scoped
-  contrastive TF-IDF term extraction), impact analysis, and the citation-share
-  heatmap. Each stage carries a README documenting what it does, why the method
+  retrieval, quality control, the hierarchical, semi-supervised document
+  clustering (h1/h2/h3, plus the `finding_optimal_k` evidence and the
+  parent-scoped contrastive TF-IDF term extraction), impact analysis, and the
+  citation-share heatmap. Each stage carries a README documenting what it does, why the method
   is what it is, how to run it, and its inputs and outputs.
 - `code/05_impact_analysis/fractional_citation_share.py`: the fractional
   citation sum per micro-cluster and bloc. Splits each work's citations across

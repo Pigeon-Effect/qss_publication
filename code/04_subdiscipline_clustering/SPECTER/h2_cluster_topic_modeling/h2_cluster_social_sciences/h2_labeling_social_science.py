@@ -10,7 +10,7 @@ TF-IDF terms. Every document is assigned to its nearest reference abstract by
 cosine similarity and inherits that reference's meso code, so the step is a
 deterministic lookup.
 
-Meso codes recorded in this script (macro-domain 2 - Social Science):
+Meso codes recorded in this script (macro-domain 2 - Social Sciences):
 
     0 : Education & Learning Science
     1 : Digital Media & Communication

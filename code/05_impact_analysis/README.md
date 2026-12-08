@@ -40,7 +40,7 @@ study's structure:
   researchers publish in small national teams, independently of impact. These
   measures end up tracking network structure rather than research impact.
 - **Field- and year-normalized indicators** such as FWCI are unstable across
-  the many small and young clusters this topic model produces. When a cluster
+  the many small and young clusters this clustering produces. When a cluster
   holds a few hundred publications, a handful of papers can swing the
   expected-citation baseline the indicator divides by.
 
@@ -133,9 +133,9 @@ least one citation; 19,817,595 fractional citations in total):
 | Domain | Computed | Figure 2 |
 |---|---:|---:|
 | Computer Science | 22.48 % | 22.48 % |
-| Health Science | 26.91 % | 26.91 % |
-| Social Science | 15.07 % | 15.07 % |
-| Natural Science | 17.99 % | 17.99 % |
+| Health Sciences | 26.91 % | 26.91 % |
+| Social Sciences | 15.07 % | 15.07 % |
+| Natural Sciences | 17.99 % | 17.99 % |
 | Engineering | 17.56 % | 17.56 % |
 
 **Corpus-wide bloc shares — exact match to the manuscript (Table 4, §5.2):**
@@ -149,7 +149,7 @@ least one citation; 19,817,595 fractional citations in total):
 
 Every macro-level bloc share quoted in §5.2 matches the computed value to the
 rounding as well, e.g. China in Computer Science 31.54 % vs 31.5 %, the US in
-Health Science 23.49 % vs 23.5 %, the EU-27 in Social Science 25.60 % vs
+Health Sciences 23.49 % vs 23.5 %, the EU-27 in Social Sciences 25.60 % vs
 25.6 %.
 
 ## Inputs
